@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [v0.2.1] - 2026-11-27
+
+### Fixed
+
+- 排行榜和胜率图改为加载本插件自己的资料卡模块。之前会读到 GBVSR 注册的 `card`，启动时报找不到 `ZEBRA`
+
 ## [v0.2.0] - 2026-11-27
 
 ### Added
