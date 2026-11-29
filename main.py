@@ -393,13 +393,8 @@ class TokonRankPlugin(Star):
         return hits
 
     async def _profile(self, player_id: str, composition: str = "") -> PlayerProfile:
-        key = f"player:{player_id}:{composition or '-'}"
-        cached = self._cache_get(key)
-        if isinstance(cached, PlayerProfile):
-            return cached
-        profile = await self.client.player(player_id, composition)
-        self._cache_set(key, profile)
-        return profile
+        # 玩家页每次都重新拉。段位和最近对局会变，缓存会把上一张资料卡原样再发一次。
+        return await self.client.player(player_id, composition)
 
     def _image_path(self, url: str) -> str:
         digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]

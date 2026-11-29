@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from typing import Optional
 
@@ -17,6 +18,14 @@ W = round(_BASE_W * _SCALE)
 
 def _u(value: float) -> int:
     return int(round(value * _SCALE))
+
+
+def beijing_now() -> str:
+    moment = datetime.now(timezone(timedelta(hours=8)))
+    return (
+        f"{moment.month}月{moment.day}日 "
+        f"{moment.hour:02d}:{moment.minute:02d}:{moment.second:02d}"
+    )
 
 
 # puddle.farm/tokon 的 arena 浅色主题。
@@ -445,10 +454,13 @@ def render_card(data: CardData, out_path: str) -> None:
     foot_font = _font(_u(13), _YAHEI, _SEGOE)
     foot = f"数据更新 {data.updated}" if data.updated else "puddle.farm/tokon"
     draw.text((x0, H - _u(26)), foot, font=foot_font, fill=MUTED)
+    cursor = x0 + _text_size(draw, foot, foot_font)[0] + _u(18)
     if data.updated:
         credit = "puddle.farm/tokon"
-        gap = _text_size(draw, foot, foot_font)[0] + _u(18)
-        draw.text((x0 + gap, H - _u(26)), credit, font=foot_font, fill=MUTED)
+        draw.text((cursor, H - _u(26)), credit, font=foot_font, fill=MUTED)
+        cursor += _text_size(draw, credit, foot_font)[0] + _u(18)
+    # 秒数让每次生成的像素都不同，避免 QQ 把同一张图当成之前那张。
+    draw.text((cursor, H - _u(26)), f"查询 {beijing_now()}", font=foot_font, fill=MUTED)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     rgb = Image.new("RGB", canvas.size, BG[:3])

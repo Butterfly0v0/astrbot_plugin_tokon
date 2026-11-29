@@ -13,16 +13,13 @@ _DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def _load_card():
-    """Load this plugin's card.py by path.
+    """Load this plugin's card.py from disk.
 
-    gbvsr registers its own card module under the bare name ``card``.
-    Importing that name here reads the GBVSR module, which has no ZEBRA.
+    A leftover module in this process would keep the previous card.py after
+    a plugin update. Always execute the file next to this module.
     """
-    full_name = "astrbot_plugin_tokon.card"
-    existing = sys.modules.get(full_name)
-    if existing is not None and hasattr(existing, "ZEBRA"):
-        return existing
     path = os.path.join(_DIR, "card.py")
+    full_name = "astrbot_plugin_tokon.card"
     spec = importlib.util.spec_from_file_location(full_name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"无法加载资料卡模块: {path}")
@@ -51,6 +48,7 @@ _font = _card._font
 _paste = _card._paste
 _text_size = _card._text_size
 font_for = _card.font_for
+beijing_now = _card.beijing_now
 
 _SCALE = 2
 
@@ -107,7 +105,7 @@ def _header(canvas: Image.Image, title: str, subtitle: str) -> int:
     return _p(118)
 
 
-def _footer(canvas: Image.Image, y: int, updated: str = "") -> None:
+def _footer(canvas: Image.Image, y: int, updated: str = "", queried: str = "") -> None:
     draw = ImageDraw.Draw(canvas)
     font = _font(_p(12), _YAHEI, _SEGOE)
     if updated:
@@ -115,8 +113,10 @@ def _footer(canvas: Image.Image, y: int, updated: str = "") -> None:
         credit = "puddle.farm/tokon"
         credit_w = _text_size(draw, credit, font)[0]
         draw.text((_WIDTH - _p(28) - credit_w, y), credit, font=font, fill=MUTED)
-        return
-    draw.text((_p(28), y), "puddle.farm/tokon", font=font, fill=MUTED)
+    else:
+        draw.text((_p(28), y), "puddle.farm/tokon", font=font, fill=MUTED)
+    if queried:
+        draw.text((_p(28), y + _p(18)), f"查询 {queried}", font=font, fill=MUTED)
 
 
 def render_leaderboard(
@@ -432,7 +432,7 @@ def render_recent(
     updated: str = "",
 ) -> None:
     row_h = _p(62)
-    height = _p(118) + row_h * max(1, len(rows)) + _p(42)
+    height = _p(118) + row_h * max(1, len(rows)) + _p(60)
     canvas = _prepare(_WIDTH, height)
     y = _header(canvas, title, subtitle)
     draw = ImageDraw.Draw(canvas)
@@ -478,5 +478,5 @@ def render_recent(
             fill=_delta_color(delta, row.result),
         )
         y += row_h
-    _footer(canvas, y + _p(4), updated)
+    _footer(canvas, y + _p(4), updated, beijing_now())
     _finish(canvas, out_path)
