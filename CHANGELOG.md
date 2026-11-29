@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [v0.2.3] - 2026-11-29
+
+### Changed
+
+- 显示名改为 PlayStation 香港简中官方名。有变化的是惊奇女士、浩克、危境、潘妮·帕克。原先的叫法仍可查询
+
 ## [v0.2.2] - 2026-11-29
 
 ### Changed

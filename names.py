@@ -1,38 +1,39 @@
 """Tokon character, rank, and position names.
 
-Display names follow the Simplified Chinese names players use for
-MARVEL Tōkon: Fighting Souls. Aliases cover the English site names,
-Taiwan spellings, and the short names people actually type.
+Display names follow the Simplified Chinese names on the PlayStation
+Hong Kong character guide. Aliases cover the English site names, older
+spellings, and the short names people actually type.
 """
 
 from __future__ import annotations
 
 import re
 
-# (English name on puddle.farm, 简中 display, extra aliases)
+# (English name on puddle.farm, 简中官名, extra aliases)
+# 官名来自 PlayStation 香港简中角色指南。
 _CHARACTERS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    ("Captain America", "美国队长", ("美队", "Cap")),
-    ("Ms. Marvel", "惊奇少女", ("惊奇女士", "卡玛拉", "小惊奇", "Ms Marvel")),
-    ("Iron Man", "钢铁侠", ("钢铁人", "铁人")),
-    ("Hulk", "绿巨人", ("浩克",)),
-    ("Storm", "暴风女", ()),
-    ("Star-Lord", "星爵", ("Star Lord", "星爵爷")),
-    ("Blade", "刀锋战士", ("刀锋",)),
-    ("Doctor Doom", "毁灭博士", ("末日博士", "杜姆", "Doom")),
-    ("Spider-Man", "蜘蛛侠", ("蜘蛛人", "小蜘蛛", "Spider Man")),
-    ("Magik", "魔剑客", ("秘客", "密客", "魔姬", "伊利亚娜")),
-    ("Carnage", "屠杀", ("卡内奇",)),
-    ("Ghost Rider", "恶灵骑士", ("幽灵骑士", "GhostRider")),
-    ("Wolverine", "金刚狼", ("狼叔",)),
-    ("Green Goblin", "绿魔", ("绿恶魔", "GreenGoblin")),
-    ("Danger", "危险", ()),
-    ("Peni Parker", "佩妮·帕克", ("潘妮·帕克", "佩妮帕克", "潘妮帕克", "佩妮", "潘妮", "小佩妮")),
-    ("Black Panther", "黑豹", ("BlackPanther",)),
-    ("Magneto", "万磁王", ()),
-    ("Loki", "洛基", ()),
-    ("Deadpool", "死侍", ()),
-    ("Champion", "冠军", ("冠军者", "The Champion")),
-    ("Phoenix Cyclops", "凤凰雷光眼", ("大射", "镭射眼", "凤凰大射", "黑凤凰", "雷光眼", "独眼龙", "凤凰", "凤凰独眼龙", "赛克洛普斯", "Cyclops")),
+    ("Captain America", "美国队长", ("美队", "自由哨兵", "Cap")),
+    ("Ms. Marvel", "惊奇女士", ("惊奇少女", "卡玛拉", "小惊奇", "无双女士", "Ms Marvel")),
+    ("Iron Man", "钢铁侠", ("钢铁人", "铁人", "金刚不坏")),
+    ("Hulk", "浩克", ("绿巨人", "破界者")),
+    ("Storm", "暴风女", ("元素女皇",)),
+    ("Star-Lord", "星爵", ("Star Lord", "星爵爷", "法外狂徒")),
+    ("Blade", "刀锋战士", ("刀锋", "危险日行者")),
+    ("Doctor Doom", "毁灭博士", ("末日博士", "杜姆", "Doom", "拉菲维亚帝王")),
+    ("Spider-Man", "蜘蛛侠", ("蜘蛛人", "小蜘蛛", "Spider Man", "你的好邻居")),
+    ("Magik", "魔剑客", ("秘客", "密客", "魔姬", "伊利亚娜", "地狱边境恶魔")),
+    ("Carnage", "屠杀", ("卡内奇", "猩红杀手")),
+    ("Ghost Rider", "恶灵骑士", ("幽灵骑士", "GhostRider", "复仇之灵")),
+    ("Wolverine", "金刚狼", ("狼叔", "武器X")),
+    ("Green Goblin", "绿魔", ("绿恶魔", "GreenGoblin", "疯狂祸害")),
+    ("Danger", "危境", ("危险", "无情机器人")),
+    ("Peni Parker", "潘妮·帕克", ("佩妮·帕克", "佩妮帕克", "潘妮帕克", "佩妮", "潘妮", "小佩妮", "萌系少女")),
+    ("Black Panther", "黑豹", ("BlackPanther", "瓦坎达女王")),
+    ("Magneto", "万磁王", ("磁力之王",)),
+    ("Loki", "洛基", ("诡计之神",)),
+    ("Deadpool", "死侍", ("嘴炮雇佣兵",)),
+    ("Champion", "冠军", ("冠军者", "The Champion", "原始重击者")),
+    ("Phoenix Cyclops", "凤凰雷光眼", ("大射", "镭射眼", "凤凰大射", "黑凤凰", "雷光眼", "独眼龙", "凤凰", "凤凰独眼龙", "赛克洛普斯", "Cyclops", "宇宙之焰")),
 )
 
 # puddle.farm 队长位筛选的 pointCharacter，和排行榜角色条一致。
