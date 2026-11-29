@@ -20,7 +20,7 @@ _CHARACTERS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("Blade", "刀锋战士", ("刀锋",)),
     ("Doctor Doom", "毁灭博士", ("末日博士", "杜姆", "Doom")),
     ("Spider-Man", "蜘蛛侠", ("蜘蛛人", "小蜘蛛", "Spider Man")),
-    ("Magik", "魔姬", ("秘客", "伊利亚娜")),
+    ("Magik", "魔剑客", ("秘客", "密客", "魔姬", "伊利亚娜")),
     ("Carnage", "屠杀", ("卡内奇",)),
     ("Ghost Rider", "恶灵骑士", ("幽灵骑士", "GhostRider")),
     ("Wolverine", "金刚狼", ("狼叔",)),
@@ -32,7 +32,7 @@ _CHARACTERS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("Loki", "洛基", ()),
     ("Deadpool", "死侍", ()),
     ("Champion", "冠军", ("冠军者", "The Champion")),
-    ("Phoenix Cyclops", "凤凰独眼龙", ("独眼龙", "凤凰", "赛克洛普斯", "Cyclops")),
+    ("Phoenix Cyclops", "凤凰雷光眼", ("大射", "镭射眼", "凤凰大射", "黑凤凰", "雷光眼", "独眼龙", "凤凰", "凤凰独眼龙", "赛克洛普斯", "Cyclops")),
 )
 
 # puddle.farm 队长位筛选的 pointCharacter，和排行榜角色条一致。
@@ -61,7 +61,7 @@ _CHARACTER_IDS = {
     "Phoenix Cyclops": "23",
 }
 
-# 站内全身立绘。凤凰独眼龙和冠军目前没有这套图，调用方会改用头像。
+# 站内全身立绘。凤凰雷光眼和冠军目前没有这套图，调用方会改用头像。
 _ACTION_SLUGS = {
     "Captain America": "captain-america",
     "Ms. Marvel": "ms-marvel",

@@ -4,6 +4,13 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [v0.2.2] - 2026-11-29
+
+### Changed
+
+- Phoenix Cyclops 显示为凤凰雷光眼，可用大射、镭射眼、凤凰大射、黑凤凰、雷光眼
+- Magik 显示为魔剑客，可用秘客、密客
+
 ## [v0.2.1] - 2026-11-27
 
 ### Fixed
